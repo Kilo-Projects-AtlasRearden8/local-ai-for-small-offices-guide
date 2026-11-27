@@ -2,24 +2,26 @@
 
 ## What was built
 
-A beginner manual for small offices that want to run AI offline, for privacy and cost. Credited to Asdale Dynamics, LLC, written by founder Dylan Asdale.
+A beginner manual for small offices that want to run AI entirely offline, for privacy and cost. Install local models, pick tools your team will actually use, and set simple rules &mdash; plus a printable policy worksheet to post by the printer. Written like a friend would explain it: plain English, step by step, never condescending.
+
+Credited to **Asdale Dynamics, LLC** (Indiana, formed October 2026), written by founder Dylan Asdale, a registered nurse turned AI author.
 
 Files in this folder:
 
-- `idea.md` — quality-gate idea record (Problem, Who, Today, Alternatives, Why this wins, VERDICT: BUILD)
-- `README.md` — project overview with a Usage section containing copy-paste commands
-- `LICENSE` — MIT License, copyright line exactly "Copyright (c) 2026 Asdale Dynamics, LLC"
-- `package.json` — test script (`npm test` runs `node --test`)
-- `docs/` — beginner manual in Markdown:
+- `idea.md` &mdash; quality-gate idea record (Problem, Who, Today, Alternatives, Why this wins, VERDICT: BUILD)
+- `README.md` &mdash; project overview with a Usage section containing copy-paste commands; credits Asdale Dynamics, LLC
+- `LICENSE` &mdash; MIT License, copyright line exactly "Copyright (c) 2026 Asdale Dynamics, LLC"
+- `package.json` &mdash; test script (`npm test` runs `node --test`)
+- `docs/` &mdash; beginner manual in Markdown:
   - `00-welcome.md`
   - `01-install-models.md`
   - `02-pick-tools.md`
   - `03-set-rules.md`
   - `04-printable-worksheet.md`
-- `site/` — same manual as a static HTML site, print-friendly:
+- `site/` &mdash; same manual as a static HTML site, print-friendly:
   - `index.html`, `welcome.html`, `install-models.html`, `pick-tools.html`, `set-rules.html`, `worksheet.html`, `style.css`
-- `test/site.mjs` — 11 offline tests
-- `STATUS.md` — this file
+- `test/site.mjs` &mdash; offline tests
+- `STATUS.md` &mdash; this file
 
 ## How to run it
 
@@ -28,16 +30,18 @@ Open the static site in any browser:
 ```bash
 open site/index.html        # macOS
 xdg-open site/index.html    # Linux
+# or double-click site/index.html
 ```
 
-Or read the Markdown in `docs/`. Print any page from your browser; navigation is hidden for print so worksheets and checklists lay out cleanly.
+Or read the Markdown in `docs/`. Print any page from your browser (Ctrl+P / Cmd+P); the stylesheet hides navigation when printing so worksheets and checklists lay out cleanly on paper.
 
 Install a local model on one office computer:
 
 ```bash
-curl -fsSL https://ollama.com/install.sh | sh
+curl -fsSL https://ollama.com/install.sh | sh   # Linux
 ollama serve
 ollama run llama3.2
+# Windows/macOS: download the Ollama installer from ollama.com
 ```
 
 Run the offline test suite:
@@ -48,9 +52,9 @@ npm test
 
 ## Verification results
 
-`npm test` (node --test): 11 tests, 11 pass, 0 fail.
+`npm test` (node --test): 14 tests, 14 pass, 0 fail.
 
-Tests cover: HTML files exist, CSS exists with print styles, docs exist, every page has title/main/h1, all internal links resolve, stylesheet linked, no stubs/TODOs/placeholder content, README has a Usage section with copy-paste commands, README credits Asdale Dynamics, LLC, LICENSE contains the exact copyright line.
+Tests cover: HTML files exist, CSS exists with print styles, docs exist, every page has title/main/h1, all internal links resolve, stylesheet linked, no stubs/TODOs/placeholder content, README has a Usage section with copy-paste commands, README credits Asdale Dynamics, LLC, all docs credit Asdale Dynamics, LLC, no secrets or API keys in project files, LICENSE contains the exact copyright line exactly once, printable worksheet has checkboxes and fill-in blanks.
 
 ## Known gaps
 

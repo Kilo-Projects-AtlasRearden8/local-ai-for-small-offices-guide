@@ -103,7 +103,43 @@ test("README credits Asdale Dynamics, LLC", () => {
   assert.ok(readme.includes("Asdale Dynamics, LLC"), "README credits Asdale Dynamics, LLC");
 });
 
-test("LICENSE has the exact copyright line", () => {
+test("all docs credit Asdale Dynamics, LLC", () => {
+  for (const file of EXPECTED_DOCS) {
+    const content = readFileSync(join(DOCS, file), "utf8");
+    assert.ok(content.includes("Asdale Dynamics, LLC"), `${file} credits Asdale Dynamics, LLC`);
+    assert.ok(content.includes("Copyright (c) 2026 Asdale Dynamics, LLC"), `${file} has copyright line`);
+  }
+});
+
+test("no secrets or API keys in any project file", () => {
+  const secret = /sk-|api[_-]?key|password|token/gim;
+  const siteFiles = EXPECTED_HTML.concat(["style.css"]).map((f) => join(SITE, f));
+  const otherFiles = EXPECTED_DOCS.map((f) => join(DOCS, f)).concat([
+    join(ROOT, "LICENSE"),
+    join(ROOT, "idea.md"),
+    join(ROOT, "STATUS.md"),
+  ]);
+  const files = siteFiles.concat(otherFiles);
+  for (const file of files) {
+    const content = readFileSync(file, "utf8");
+    assert.ok(!secret.test(content), `${file} contains a possible secret`);
+  }
+});
+
+test("LICENSE has the exact copyright line exactly once", () => {
   const license = read("LICENSE");
-  assert.ok(license.includes("Copyright (c) 2026 Asdale Dynamics, LLC"), "exact copyright line present");
+  const line = "Copyright (c) 2026 Asdale Dynamics, LLC";
+  let count = 0;
+  let idx = license.indexOf(line);
+  while (idx !== -1) {
+    count += 1;
+    idx = license.indexOf(line, idx + 1);
+  }
+  assert.equal(count, 1, `LICENSE should contain the exact copyright line once, found ${count}`);
+});
+
+test("printable worksheet has fill-in blanks and checkboxes", () => {
+  const ws = readFileSync(join(DOCS, "04-printable-worksheet.md"), "utf8");
+  assert.ok(ws.includes("[ ] Agreed"), "worksheet has checkboxes");
+  assert.ok(ws.includes("__________"), "worksheet has fill-in blanks");
 });
