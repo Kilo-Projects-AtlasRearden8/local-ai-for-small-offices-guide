@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Install local models — Local AI for Small Offices</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to content</a>
+<header>
+  <div class="site-title"><a href="index.html">Local AI for Small Offices</a></div>
+  <div class="site-subtitle">A beginner manual for running AI offline, for privacy and cost &bull; Asdale Dynamics, LLC</div>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="welcome.html">Welcome</a>
+    <a href="install-models.html" class="current">Install models</a>
+    <a href="pick-tools.html">Pick tools</a>
+    <a href="set-rules.html">Set rules</a>
+    <a href="worksheet.html">Printable worksheet</a>
+  </nav>
+</header>
+<main id="content">
+  <h1>Install Local Models</h1>
+  <p>This section walks you through installing an AI model that runs entirely on an office computer. We use Ollama, a free, open-source tool that downloads and runs models locally. Everything below works offline after the initial download.</p>
+
+  <h2>Step 1: Check the computer</h2>
+  <p>Pick one office computer to be the AI host. It does not need to be a server rack. A desktop or laptop with at least 8 GB of RAM works for small models; 16 GB or more is more comfortable.</p>
+  <p>You will also need about 10 to 20 GB of free disk space for the model files.</p>
+
+  <h2>Step 2: Install Ollama</h2>
+  <p>On Windows or macOS, download Ollama from ollama.com and run the installer. On Linux, run this copy-paste command in a terminal:</p>
+  <pre><code>curl -fsSL https://ollama.com/install.sh | sh</code></pre>
+  <p>After installation, start Ollama. On Windows and macOS it runs as a small icon in the menu bar. On Linux, start it with:</p>
+  <pre><code>ollama serve</code></pre>
+  <p>Leave it running in the background. You only need to set this up once.</p>
+
+  <h2>Step 3: Download a model</h2>
+  <p>For a small office, start with a compact, capable model such as Llama 3.2. Download and run it with:</p>
+  <pre><code>ollama run llama3.2</code></pre>
+  <p>The first time you run this, Ollama downloads the model file (about 2 GB). After that, the model lives on your computer and works without internet.</p>
+  <p>To test it, type a question at the prompt, such as:</p>
+  <pre><code>Draft a friendly appointment reminder for a dental patient.</code></pre>
+  <p>Type <code>/bye</code> to exit.</p>
+  <p>Other models you can try later:</p>
+  <pre><code>ollama run llama3.2:3b
+ollama run phi3</code></pre>
+  <p>Smaller models (such as the 3B variants) run faster on modest computers. Larger models are more capable but need more RAM.</p>
+
+  <h2>Step 4: Use it from your desk</h2>
+  <p>Once Ollama is running, any computer on your office network can reach it. From another computer, open a browser and go to:</p>
+  <pre><code>http://&lt;host-computer-name-or-ip&gt;:11434</code></pre>
+  <p>If you do not know the host computer&rsquo;s name, run this on the host:</p>
+  <pre><code>hostname</code></pre>
+  <p>Ollama itself is a background service. Most teams prefer a friendlier face for daily use, which is covered in the next section, Pick Tools.</p>
+
+  <div class="card">
+    <h2>Offline checklist</h2>
+    <ul>
+      <li>[ ] Ollama installed on the office host computer</li>
+      <li>[ ] <code>ollama serve</code> running in the background</li>
+      <li>[ ] At least one model downloaded (<code>ollama list</code> shows it)</li>
+      <li>[ ] Model responds to a test question</li>
+      <li>[ ] Team knows the host computer&rsquo;s address on the network</li>
+    </ul>
+  </div>
+
+  <p><strong>Next step:</strong> <a href="pick-tools.html">Pick tools &raquo;</a></p>
+</main>
+<footer>
+  <p>Written by Dylan Asdale, founder of Asdale Dynamics, LLC (Indiana, formed October 2026).</p>
+  <p>Copyright (c) 2026 Asdale Dynamics, LLC.</p>
+</footer>
+</body>
+</html>

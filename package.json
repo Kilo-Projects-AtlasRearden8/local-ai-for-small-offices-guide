@@ -1,0 +1,10 @@
+{
+  "name": "local-ai-for-small-offices-guide",
+  "version": "1.0.0",
+  "description": "Beginner manual for small offices running AI offline, for privacy and cost",
+  "private": true,
+  "scripts": {
+    "test": "node --test"
+  },
+  "license": "MIT"
+}

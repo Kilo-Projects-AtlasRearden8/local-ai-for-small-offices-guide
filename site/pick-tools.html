@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pick tools — Local AI for Small Offices</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to content</a>
+<header>
+  <div class="site-title"><a href="index.html">Local AI for Small Offices</a></div>
+  <div class="site-subtitle">A beginner manual for running AI offline, for privacy and cost &bull; Asdale Dynamics, LLC</div>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="welcome.html">Welcome</a>
+    <a href="install-models.html">Install models</a>
+    <a href="pick-tools.html" class="current">Pick tools</a>
+    <a href="set-rules.html">Set rules</a>
+    <a href="worksheet.html">Printable worksheet</a>
+  </nav>
+</header>
+<main id="content">
+  <h1>Pick Tools for Your Team</h1>
+  <p>Ollama runs the model, but most people prefer a chat-style window rather than a terminal. This section helps you choose an interface that fits a small, non-technical team.</p>
+
+  <h2>Your options</h2>
+  <table>
+    <thead>
+      <tr><th>Tool</th><th>Best for</th><th>Technical level</th><th>Cost</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Ollama alone</td><td>Quick tests, one person</td><td>Low</td><td>Free</td></tr>
+      <tr><td>Open WebUI</td><td>A full team, shared chats, polished look</td><td>Medium</td><td>Free, self-hosted</td></tr>
+      <tr><td>Enchanted (macOS/iOS)</td><td>Mac-heavy offices, native apps</td><td>Low</td><td>Free</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Ollama alone</h3>
+  <p>Good for one person trying things out. Type <code>/bye</code> to leave. Not ideal for a whole team because there is no history or shared interface.</p>
+
+  <h3>Open WebUI</h3>
+  <p>Open WebUI looks like a modern chat app. It connects to Ollama on your office computer, keeps chat history, and lets multiple people use the same model. It runs on the same office computer as Ollama, so nothing leaves your network.</p>
+  <p>Run it with Docker:</p>
+  <pre><code>docker run -d -p 3000:8080 --add-host=host.docker.internal:host-gateway -v open-webui:/app/backend/data --name open-webui --restart=always ghcr.io/open-webui/open-webui:main</code></pre>
+  <p>Then open <code>http://localhost:3000</code> on the host computer, or <code>http://&lt;host-ip&gt;:3000</code> from another office computer.</p>
+  <p>If Docker is new to you, install Docker Desktop first. Ask someone comfortable with software installation to help with this step.</p>
+
+  <h3>Enchanted</h3>
+  <p>If your office uses Macs, Enchanted is a free native app for macOS and iOS that connects to Ollama. It feels like a regular app, no terminal needed.</p>
+
+  <h2>Our recommendation for small offices</h2>
+  <p>Start with Ollama on one office computer. If more than one person will use AI regularly, add Open WebUI on the same computer so the team shares one interface and one model. Keep it simple: one host computer, one model, one interface.</p>
+
+  <div class="card">
+    <p><strong>Safety note.</strong> Even with a local interface, treat AI output as a draft. Read everything before you send it to a client or put it in a patient record. Local AI keeps data in your office, but it does not guarantee accuracy.</p>
+  </div>
+
+  <p><strong>Next step:</strong> <a href="set-rules.html">Set rules &raquo;</a></p>
+</main>
+<footer>
+  <p>Written by Dylan Asdale, founder of Asdale Dynamics, LLC (Indiana, formed October 2026).</p>
+  <p>Copyright (c) 2026 Asdale Dynamics, LLC.</p>
+</footer>
+</body>
+</html>
